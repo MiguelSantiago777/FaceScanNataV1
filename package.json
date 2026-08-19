@@ -1,0 +1,15 @@
+{
+  "name": "galeria-eventos-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build do Tailwind CSS para o projeto Django (galeria_eventos)",
+  "scripts": {
+    "build:css": "tailwindcss -i ./static/src/input.css -o ./static/dist/output.css --minify",
+    "watch:css": "tailwindcss -i ./static/src/input.css -o ./static/dist/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0"
+  }
+}

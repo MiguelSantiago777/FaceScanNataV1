@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ajustes globais de acessibilidade (público 60+) */
+body {
+  font-size: 20px;
+}
+
+.btn-grande:focus-visible,
+button:focus-visible {
+  outline: 4px solid #1d4ed8;
+  outline-offset: 2px;
+}

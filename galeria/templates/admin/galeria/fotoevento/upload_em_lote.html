@@ -1,0 +1,50 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<p>
+    Escolha o evento e envie as fotos de uma das duas formas abaixo.
+    Cada foto será salva individualmente e indexada automaticamente pelo DeepFace.
+</p>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+    <div style="color: #b91c1c; margin-bottom: 15px;">
+        {{ form.non_field_errors }}
+    </div>
+    {% endif %}
+
+    <div style="margin-bottom: 20px;">
+        {{ form.evento.label_tag }}<br>
+        {{ form.evento }}
+    </div>
+
+    <fieldset style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px;">
+        <legend>Opção 1 — Fotos individuais</legend>
+        {{ form.fotos.label_tag }}<br>
+        {{ form.fotos }}
+        <p style="color: #666; margin-top: 8px;">
+            No seletor de arquivos, use Ctrl/Cmd ou Shift para marcar várias fotos de uma vez.
+        </p>
+    </fieldset>
+
+    <fieldset style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px;">
+        <legend>Opção 2 — Arquivo .zip</legend>
+        {{ form.arquivo_zip.label_tag }}<br>
+        {{ form.arquivo_zip }}
+        <p style="color: #666; margin-top: 8px;">{{ form.arquivo_zip.help_text }}</p>
+    </fieldset>
+
+    <input type="submit" value="Enviar e indexar todas as fotos" class="default" style="cursor: pointer;">
+</form>
+
+<p style="margin-top: 20px; color: #666;">
+    ⚠️ Dependendo da quantidade de fotos, o processamento pode levar alguns minutos
+    (o DeepFace roda a detecção de rostos em cada imagem, uma por uma). Não feche a página
+    até a confirmação aparecer.
+</p>
+{% endblock %}
+
